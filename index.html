@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Palette Picker</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎨 Color Palette Picker</h1>
+      <p class="subtitle">Generate, customize & export beautiful palettes</p>
+    </header>
+
+    <section class="controls">
+      <div class="control-group">
+        <label for="baseColor">Base Color</label>
+        <input type="color" id="baseColor" value="#6c63ff" />
+      </div>
+      <div class="control-group">
+        <label for="scheme">Color Scheme</label>
+        <select id="scheme">
+          <option value="analogous">Analogous</option>
+          <option value="complementary">Complementary</option>
+          <option value="triadic">Triadic</option>
+          <option value="tetradic">Tetradic</option>
+          <option value="monochromatic">Monochromatic</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="count">Swatches</label>
+        <input type="range" id="count" min="3" max="8" value="5" />
+        <span id="countVal">5</span>
+      </div>
+      <button id="generateBtn">✨ Generate</button>
+      <button id="randomBtn">🎲 Random</button>
+    </section>
+
+    <section class="palette" id="palette"></section>
+
+    <section class="saved">
+      <div class="saved-header">
+        <h2>Saved Palettes</h2>
+        <button id="clearSaved">Clear All</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
